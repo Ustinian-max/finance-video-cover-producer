@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Small sequential offline tests: no image generation, no Feishu calls."""
+import hashlib
 import json
 from pathlib import Path
 import shutil
@@ -83,7 +84,15 @@ class HelperTests(unittest.TestCase):
                     write_test_png(file, 1440, 1080)
                 else:
                     shutil.copy2(ROOT / f"assets/example-cover-{suffix}.png", file)
-                self.assertEqual(run("accept", "--manifest", manifest, "--title", "测试，标题", "--ratio", ratio, "--file", file, "--visual-pass").returncode, 0)
+                self.assertNotEqual(run("accept", "--manifest", manifest, "--title", "测试，标题", "--ratio", ratio, "--file", file, "--visual-pass").returncode, 0)
+                # Synthetic fixture tests record validation only, not actual visual quality.
+                review = root / "review.json"
+                record = {"title": "测试，标题", "ratio": ratio, "sha256": "incorrect", "highlight_text": "标题", "observations": {key: "synthetic test observation" for key in ("copy", "typography", "emphasis", "layout", "identity", "props", "color_texture", "thumbnail", "generation")}}
+                review.write_text(json.dumps(record), encoding="utf-8")
+                self.assertNotEqual(run("accept", "--manifest", manifest, "--title", "测试，标题", "--ratio", ratio, "--file", file, "--visual-pass", "--review", review).returncode, 0)
+                record["sha256"] = hashlib.sha256(file.read_bytes()).hexdigest()
+                review.write_text(json.dumps(record), encoding="utf-8")
+                self.assertEqual(run("accept", "--manifest", manifest, "--title", "测试，标题", "--ratio", ratio, "--file", file, "--visual-pass", "--review", review).returncode, 0)
             self.assertEqual(run("check", "--manifest", manifest).returncode, 0)
             archive = root / "covers.zip"
             self.assertEqual(run("zip", "--manifest", manifest, "--output", archive).returncode, 0)

@@ -10,19 +10,26 @@ Use the templates below as strict production prompts. Replace bracketed fields; 
 - Before generating any ratio, record one exact `highlight_text` substring per title. Insert the same substring in every ratio prompt as `[HIGHLIGHT_TEXT]`; color exactly those characters in the accent color and keep all other title characters in the normal title color. If no substring is selected, use no accent color on title text in any ratio.
 - Keep all text complete, correctly shaped and legible. Show no other text.
 - Do not automatically add a terminal question mark, punctuation or quotation marks absent from the exact title. Quote delimiters in the prompt are not printed characters.
-- Select 3–6 topic-relevant props. Props must be unlabeled, secondary and outlined in white.
+- Select only the topic-relevant props needed, usually 2–4; fewer is acceptable. Props must be unlabeled, secondary and outlined in white.
 - Preserve the presenter identity exactly.
+
+Before using a template, read visual-standard.md and record typography/line breaks/emphasis/props in the job plan. Append this typography contract to every complete generation prompt:
+
+```text
+Match the reference headline's broad, heavy, block-like Chinese display lettering, strong strokes and natural proportions. Do not use a thin, condensed, tall-narrow, rounded cartoon, calligraphic or stencil-cut font. Do not horizontally squeeze, vertically stretch, shear or warp individual glyphs to fit. Moderate rotation of a whole paper card is allowed; characters on that card must share a coherent baseline. Keep counters and stroke gaps open and visible at thumbnail size. Prefer additional semantic lines over compressed typography. Preserve the same lettering style across the batch and all ratios.
+Emphasize the title's informative topic/contrast/number, not a generic question phrase. Match the recorded exact emphasis phrase across ratios. Keep paper texture subtle enough that it does not break or obscure letter strokes. Keep the title as the first focus and the presenter as the second. Use topic-specific props from the plan, not an unchanged generic background for every subject.
+```
 
 ## 9:16 template
 
 ```text
 Create ONE complete standalone 9:16 vertical Chinese finance-education video cover in a single image-generation pass. Do not make a grid, contact sheet, split screen, multi-poster composition, or blank background for later typography.
 
-Use Image 1 as the exact series and vertical composition anchor. Use Image 2 as the identity anchor: preserve the same real Chinese male presenter, face, glasses, haircut, black suit, white shirt, striped tie, crossed-arm pose and professional identity. Use Images 3–4 only for the brown/yellow retro collage mood, torn-paper layering and bold headline treatment.
+Use Image 1 as the series style and vertical layout reference; preserve the visual language, not the exact placement of every prop. Use Image 2 as the identity anchor: preserve the same real Chinese male presenter, face, glasses, haircut, black suit, white shirt, striped tie, crossed-arm pose and professional identity. Use Images 3–4 only for the brown/yellow retro collage mood, torn-paper layering and bold headline treatment.
 
 Exact headline text only:
 “[EXACT_TITLE]”
-Recommended line breaks: [LINE_BREAKS].
+Planned semantic line breaks: [LINE_BREAKS]. Use these line breaks; if the text does not fit, rebalance lines and composition rather than narrowing or stretching glyphs.
 Highlight exactly “[HIGHLIGHT_TEXT]” in the accent color; no other title characters are accented. Keep this choice identical in all ratios.
 
 Put the headline as the first visual focus in the upper 35–42%, using oversized bold Chinese display lettering on layered irregular mustard and cream torn-paper sticker cards. Put the presenter large in the lower-middle or lower-right with a thick clean white cutout outline. Keep the face clear and recognizable.
@@ -41,7 +48,7 @@ Use Image 1 for the series style, but adapt the layout to a fresh 4:3 canvas. Us
 
 Exact headline text only:
 “[EXACT_TITLE]”
-Recommended line breaks: [LINE_BREAKS].
+Planned semantic line breaks: [LINE_BREAKS]. Use these line breaks; if the text does not fit, rebalance lines and composition rather than narrowing or stretching glyphs.
 Highlight exactly “[HIGHLIGHT_TEXT]” in the accent color; no other title characters are accented. Keep this choice identical in all ratios.
 
 Put the headline as the first visual focus on the LEFT 55–60%, using oversized bold Chinese display lettering on layered irregular mustard and cream torn-paper sticker cards. Put the presenter large on the RIGHT with a thick clean white cutout outline. Keep the full title and face inside safe margins.
@@ -56,11 +63,11 @@ All Chinese characters must be complete, clear, correctly shaped and easy to rea
 ```text
 Create ONE complete standalone 16:9 horizontal Chinese finance-education video cover in a single image-generation pass. Do not make a grid, contact sheet, split screen, multi-poster composition, or blank background for later typography.
 
-Use Image 1 as the exact series and horizontal composition anchor. Use Image 2 as the identity anchor: preserve the same real Chinese male presenter, face, glasses, haircut, black suit, white shirt, striped tie, crossed-arm pose and professional identity. Use Images 3–4 only for the brown/yellow retro collage mood, torn-paper layering and bold headline treatment.
+Use Image 1 as the series style and horizontal layout reference; preserve the visual language, not the exact placement of every prop. Use Image 2 as the identity anchor: preserve the same real Chinese male presenter, face, glasses, haircut, black suit, white shirt, striped tie, crossed-arm pose and professional identity. Use Images 3–4 only for the brown/yellow retro collage mood, torn-paper layering and bold headline treatment.
 
 Exact headline text only:
 “[EXACT_TITLE]”
-Recommended line breaks: [LINE_BREAKS].
+Planned semantic line breaks: [LINE_BREAKS]. Use these line breaks; if the text does not fit, rebalance lines and composition rather than narrowing or stretching glyphs.
 Highlight exactly “[HIGHLIGHT_TEXT]” in the accent color; no other title characters are accented. Keep this choice identical in all ratios.
 
 Put the headline as the first visual focus on the LEFT 58–62%, using oversized bold Chinese display lettering on layered irregular mustard and cream torn-paper sticker cards. Put the presenter large on the RIGHT 38–42% with a thick clean white cutout outline. Keep the face clear and recognizable.

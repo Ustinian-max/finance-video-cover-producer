@@ -12,7 +12,7 @@ python3 scripts/delivery_manifest.py init --manifest '输出目录/交付清单.
 
 ```bash
 python3 scripts/prepare_delivery.py '生成原图.png' --title '原标题' --ratio 9:16 --output-dir '输出目录'
-python3 scripts/delivery_manifest.py accept --manifest '输出目录/交付清单.json' --title '原标题' --ratio 9:16 --file '输出目录/原标题 9-16.png' --visual-pass
+python3 scripts/delivery_manifest.py accept --manifest '输出目录/交付清单.json' --title '原标题' --ratio 9:16 --file '输出目录/原标题 9-16.png' --visual-pass --review '输出目录/原标题 9-16.review.json'
 python3 scripts/delivery_manifest.py check --manifest '输出目录/交付清单.json'
 ```
 
@@ -27,3 +27,31 @@ python3 scripts/delivery_manifest.py zip --manifest '输出目录/交付清单.j
 ZIP 只包含全量通过清单的独立 PNG，保留中文 UTF-8 文件名，不合并画布，不加清单/素材。已有 ZIP 拒绝覆盖，换新名字；PNG 无损，不用 JPEG 再压缩。
 
 恢复步骤：读确认标题和清单 → check → 看缺失/失败项 → 逐张补齐；已验收且未变化的图不重做。并发只用于远端生图；工作线程不写清单，主流程逐项串行验收和登记。每个 title×ratio 使用唯一任务 ID 和独立临时目录。遇 429/usage_limit_reached 立即停派并记录断点；偶发超时只允许间隔后重试该图一次。上传恢复读飞书回执并核对远端，不能仅凭本地清单推断上传成功。用户若只要求上传，不重新生图。阶段间及时保存，可拆为“提取”“制作”“上传”三个独立请求。
+
+## 新版结构化验收（2026-11-16.1）
+
+新建清单带 review_required=true，accept 必须传 --review。记录结构：
+
+```json
+{
+  "title": "完整原标题",
+  "ratio": "9:16",
+  "sha256": "实际最终PNG的SHA256",
+  "highlight_text": "原标题中的精确子串或空字符串",
+  "observations": {
+    "copy": "逐字、标点、文件名对应的实际核对结果",
+    "typography": "对照哪张锚点；字形、笔画、字距是否自然",
+    "emphasis": "强调哪些字、为什么它们是信息重点",
+    "layout": "实际断行、边距、人物与标题比例、空白分配",
+    "identity": "脸、眼镜、发型、服装与人物源图的对照结果",
+    "props": "实际道具及与主题的关系、是否出现多余文字",
+    "color_texture": "配色、纸卡层次、纹理强度和文字对比",
+    "thumbnail": "约320像素宽查看时的实际阅读结果",
+    "generation": "实际生成工具及原图/完整提示词记录的位置，一体生成情况"
+  }
+}
+```
+
+示例中的说明必须替换为真实观察，不得原样作为合格记录。脚本拒绝缺项、错标题/比例/哈希、非标题子串的标红、同标题已验收比例间标红不一致。记录只证明声明完整，不证明声明真实，仍须实际看图。
+
+旧清单保持可读且不自动重做旧图；check 返回 review_required=false 表明它使用旧验收机制。若用户要求按新版重新验收，应逐张检查后另建新版任务清单，不仅修改版本标志或复制旧的“通过”。

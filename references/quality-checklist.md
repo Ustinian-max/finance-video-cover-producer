@@ -1,6 +1,8 @@
 # Quality checklist
 
-Accept an output only when every required gate passes.
+Accept an output only when every required gate passes. Apply visual-standard.md to each full-size final PNG and a thumbnail-width view. Compare against the ratio anchor; write concrete observations in its hash-bound review JSON before acceptance.
+
+Reject condensed/stretched glyphs, crowded long lines, generic-question emphasis that overwhelms the informative phrase, weak title hierarchy, unadapted 4:3 spacing, inappropriate repeated props, or excessive texture. Technical validation cannot waive these defects.
 
 ## Exact-copy gate
 

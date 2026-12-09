@@ -43,7 +43,7 @@ def main() -> int:
         destination.rename(backup)
     destination_root.mkdir(parents=True, exist_ok=True)
     try:
-        shutil.copytree(source, destination, ignore=shutil.ignore_patterns("__pycache__", "*.pyc", ".DS_Store"))
+        shutil.copytree(source, destination, ignore=shutil.ignore_patterns("__pycache__", "*.pyc", ".DS_Store", "bin"))
     except Exception:
         print(f"Installation failed; previous version is preserved at {backup}", file=sys.stderr)
         raise
