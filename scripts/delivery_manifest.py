@@ -102,7 +102,7 @@ def main():
         command.add_argument("--manifest", type=Path, required=True)
         if name == "init":
             command.add_argument("--titles", type=Path, required=True)
-            command.add_argument("--ratios", nargs="+", choices=TARGETS, default=["9:16", "4:3", "16:9"])
+            command.add_argument("--ratios", nargs="+", choices=TARGETS, default=list(TARGETS))
         elif name == "accept":
             command.add_argument("--title", required=True)
             command.add_argument("--ratio", choices=TARGETS, required=True)
@@ -124,7 +124,7 @@ def main():
                 raise ValueError("titles must be non-empty single-line filename-safe exact text")
             if len(titles) != len(set(titles)) or len(args.ratios) != len(set(args.ratios)):
                 raise ValueError("duplicate titles/ratios: resolve explicitly first")
-            job = {"schema_version": 1, "skill_revision": "2026-11-16.1", "review_required": True, "titles": titles, "ratios": args.ratios, "items": [{"title": title, "ratio": ratio, "status": "pending"} for title in titles for ratio in args.ratios]}
+            job = {"schema_version": 1, "skill_revision": "2026-12-15.1", "review_required": True, "titles": titles, "ratios": args.ratios, "items": [{"title": title, "ratio": ratio, "status": "pending"} for title in titles for ratio in args.ratios]}
             save(manifest, job)
             print(f"Initialized {len(job['items'])} pending covers")
             return 0

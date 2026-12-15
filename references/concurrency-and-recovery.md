@@ -12,4 +12,4 @@ Do not regenerate an accepted output when its recorded file hash still matches. 
 
 ## Serial review and delivery
 
-After generation results are collected, handle each image in order: full-size source visual inspection, `prepare_delivery.py`, final PNG visual inspection, `validate_cover.py`, then one manifest acceptance write. Acceptance must not overwrite an already accepted item; if its image changes, review it again. Feishu folder creation, each upload, receipt checkpoint, and post-upload listing are also serial. Keep final dimensions at exactly 1080×1920, 1440×1080 or 1920×1080 PNG; never trade resolution for speed.
+After generation results are collected, handle each image in order: `prepare_delivery.py`, one final PNG visual inspection, then one manifest acceptance write (which includes technical validation). Acceptance must not overwrite an already accepted item; if its image changes, review it again. Feishu folder creation, each upload, receipt checkpoint, and post-upload listing are also serial. Use the exact PNG dimensions specified for each ratio in the skill.

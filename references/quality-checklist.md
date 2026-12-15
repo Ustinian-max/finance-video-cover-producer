@@ -33,9 +33,10 @@ Reject condensed/stretched glyphs, crowded long lines, generic-question emphasis
 ## Technical gate
 
 - 9:16 output is PNG at exactly 1080×1920.
+- 3:4 output is PNG at exactly 1080×1440, with its own portrait layout and both title and presenter inside safe margins.
 - 4:3 output is PNG at exactly 1440×1080.
 - 16:9 output is PNG at exactly 1920×1080.
-- Filename is the original title plus one space and `9-16`, `4-3` or `16-9`.
+- Filename is the original title plus one space and the ratio suffix `9-16`, `3-4`, `4-3` or `16-9`, followed by `.png`.
 - Chinese comma `，` remains a comma in the filename; never convert it to `-`.
 - The file opens successfully and is not empty.
 - Check the final normalized file visually again. Wrong-orientation source mappings must be rejected, not aggressively center-cropped. Structural/CRC/hash checks do not replace visual word/identity review.

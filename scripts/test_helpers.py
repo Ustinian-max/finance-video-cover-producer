@@ -13,7 +13,8 @@ import zipfile
 import zlib
 
 from decode_sheet_csv import decode
-from validate_cover import verify_png
+from delivery_manifest import load
+from validate_cover import TARGETS, verify_png
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -56,17 +57,18 @@ class HelperTests(unittest.TestCase):
             self.assertNotEqual(result.returncode, 0)
             self.assertFalse(list(Path(folder).glob("*.png")))
 
-    def test_prepare_4_by_3_delivery(self):
+    def test_prepare_three_by_four_and_four_by_three(self):
         with tempfile.TemporaryDirectory(prefix="cover-test-") as folder:
             root = Path(folder)
-            source = root / "source.png"
-            write_test_png(source, 720, 540)
-            result = subprocess.run([sys.executable, str(ROOT / "scripts/prepare_delivery.py"), str(source), "--title", "测试，标题", "--ratio", "4:3", "--output-dir", folder], capture_output=True, text=True)
-            self.assertEqual(result.returncode, 0, result.stderr)
-            file = root / "测试，标题 4-3.png"
-            self.assertTrue(file.is_file())
-            result = subprocess.run([sys.executable, str(ROOT / "scripts/validate_cover.py"), str(file), "--title", "测试，标题", "--ratio", "4:3"], capture_output=True, text=True)
-            self.assertEqual(result.returncode, 0, result.stderr)
+            for ratio, source_size, suffix in (("3:4", (540, 720), "3-4"), ("4:3", (720, 540), "4-3")):
+                with self.subTest(ratio=ratio):
+                    source = root / "source.png"
+                    write_test_png(source, *source_size)
+                    result = subprocess.run([sys.executable, str(ROOT / "scripts/prepare_delivery.py"), str(source), "--title", "测试，标题", "--ratio", ratio, "--output-dir", folder], capture_output=True, text=True)
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    file = root / f"测试，标题 {suffix}.png"
+                    result = subprocess.run([sys.executable, str(ROOT / "scripts/validate_cover.py"), str(file), "--title", "测试，标题", "--ratio", ratio], capture_output=True, text=True)
+                    self.assertEqual(result.returncode, 0, result.stderr)
 
     def test_manifest_pending_accept_hash_and_unicode_zip(self):
         with tempfile.TemporaryDirectory(prefix="cover-test-") as folder:
@@ -78,12 +80,11 @@ class HelperTests(unittest.TestCase):
                 return subprocess.run([sys.executable, str(ROOT / "scripts/delivery_manifest.py"), *map(str, args)], capture_output=True, text=True)
             self.assertEqual(run("init", "--manifest", manifest, "--titles", titles).returncode, 0)
             self.assertNotEqual(run("check", "--manifest", manifest).returncode, 0)
-            for ratio, suffix in (("9:16", "9-16"), ("4:3", "4-3"), ("16:9", "16-9")):
+
+            self.assertEqual(json.loads(manifest.read_text())["ratios"], ["9:16", "3:4", "4:3", "16:9"])
+            for ratio, (width, height, suffix) in TARGETS.items():
                 file = root / f"测试，标题 {suffix}.png"
-                if ratio == "4:3":
-                    write_test_png(file, 1440, 1080)
-                else:
-                    shutil.copy2(ROOT / f"assets/example-cover-{suffix}.png", file)
+                write_test_png(file, width, height)
                 self.assertNotEqual(run("accept", "--manifest", manifest, "--title", "测试，标题", "--ratio", ratio, "--file", file, "--visual-pass").returncode, 0)
                 # Synthetic fixture tests record validation only, not actual visual quality.
                 review = root / "review.json"
@@ -97,11 +98,26 @@ class HelperTests(unittest.TestCase):
             archive = root / "covers.zip"
             self.assertEqual(run("zip", "--manifest", manifest, "--output", archive).returncode, 0)
             with zipfile.ZipFile(archive) as pack:
-                self.assertEqual(set(pack.namelist()), {"测试，标题 9-16.png", "测试，标题 4-3.png", "测试，标题 16-9.png"})
+                self.assertEqual(set(pack.namelist()), {f"测试，标题 {suffix}.png" for _, _, suffix in TARGETS.values()})
                 self.assertIsNone(pack.testzip())
             with (root / "测试，标题 9-16.png").open("ab") as stream:
                 stream.write(b"changed")
             self.assertNotEqual(run("check", "--manifest", manifest).returncode, 0)
+
+    def test_existing_manifest_keeps_its_original_ratios(self):
+        with tempfile.TemporaryDirectory(prefix="cover-test-") as folder:
+            manifest = Path(folder) / "legacy.json"
+            title = "上一批标题"
+            ratios = ["9:16", "4:3", "16:9"]
+            legacy = {
+                "schema_version": 1,
+                "skill_revision": "2026-12-14.1",
+                "titles": [title],
+                "ratios": ratios,
+                "items": [{"title": title, "ratio": ratio, "status": "pending"} for ratio in ratios],
+            }
+            manifest.write_text(json.dumps(legacy), encoding="utf-8")
+            self.assertEqual(load(manifest), legacy)
 
 
 if __name__ == "__main__":

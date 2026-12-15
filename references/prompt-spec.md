@@ -5,7 +5,7 @@ Use the templates below as strict production prompts. Replace bracketed fields; 
 ## Shared content contract
 
 - Generate one complete standalone cover in one pass.
-- For 9:16 and 16:9, use the matching ratio example as Image 1. For 4:3, use the 16:9 example as a style anchor and explicitly request a new 4:3 composition. Use the presenter source as Image 2, the original style reference as Image 3, and the detailed layout reference as Image 4.
+- Use the 9:16 example as Image 1 for portrait covers and the 16:9 example for landscape covers. Request an independent composition at the actual output ratio. Use the presenter source as Image 2, the original style reference as Image 3, and the detailed layout reference as Image 4.
 - Preserve exact headline text. A visually omitted comma is permitted only when the user explicitly allows it; the filename must still retain the comma.
 - Before generating any ratio, record one exact `highlight_text` substring per title. Insert the same substring in every ratio prompt as `[HIGHLIGHT_TEXT]`; color exactly those characters in the accent color and keep all other title characters in the normal title color. If no substring is selected, use no accent color on title text in any ratio.
 - Keep all text complete, correctly shaped and legible. Show no other text.
@@ -37,6 +37,21 @@ Put the headline as the first visual focus in the upper 35–42%, using oversize
 Visual style: low-saturation retro editorial collage; dominant dark brown, mustard yellow and warm cream; vintage halftone dots; tactile paper texture; clean bright hierarchy. Add only restrained topic props with white outlines: [TOPIC_PROPS]. Keep them secondary and away from the title and face.
 
 All Chinese characters must be complete, clear, correctly shaped and easy to read. Do not rewrite, add, delete, substitute, duplicate or misspell any character. Absolute exclusions: no other Chinese or English words, subtitles, labels, tags, digits, clocks with numerals, prices, chart axes, tick marks, newspaper writing, fake microtext, logos, watermarks, UI icons, QR codes, decorative gibberish, second person, grid or border frame. Allow English only when it occurs in the exact title.
+```
+
+## 3:4 template
+
+```text
+Create one complete standalone 3:4 PORTRAIT Chinese finance-education cover for delivery at 1080×1440. Compose it on a fresh 3:4 canvas in one image-generation pass.
+
+Use Image 1 for the portrait series style. Preserve the presenter from Image 2, including face, glasses, hair, dark suit, tie and crossed-arm pose. Use Images 3–4 for brown/yellow retro collage, halftone texture, torn paper and bold lettering.
+
+Exact headline: “[EXACT_TITLE]”
+Planned semantic line breaks: [LINE_BREAKS]. Keep every character and punctuation mark intact. Highlight exactly “[HIGHLIGHT_TEXT]” in warm brick red if a highlight is specified. Leave the other title characters dark brown.
+
+Place the title on layered mustard and cream torn-paper cards in the upper 40–46%. Set it in two to three balanced lines with generous margins. Place the presenter large in the lower middle or lower right with a clean white cutout outline. Keep the title, face and cutout fully visible. Use only the relevant unlabeled props [TOPIC_PROPS], secondary to the title and presenter.
+
+Show only the exact title. Exclude other Chinese or English text, subtitles, labels, digits, numerals on clocks, prices, chart axes, tick marks, newspaper writing, fake microtext, logos, watermarks, UI icons, QR codes, flags, decorative gibberish, a second person, grids and border frames. English is allowed only as part of the exact title.
 ```
 
 ## 4:3 template
